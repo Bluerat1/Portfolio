@@ -1,13 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<title>Chamberlain Delez – Developer Portfolio</title>
+<meta name="claude:search" content="A developer portfolio in an iOS-style liquid glass look. Frosted translucent panels float over a moving aurora of coral, aqua and violet. Visitors browse projects, skills and contact links, and a floating glass dock switches sections. Similar to Apple's Liquid Glass design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1030; --text:#f4f6ff; --muted:#b4bbe0;
+  --glass:rgba(255,255,255,.10); --edge:rgba(255,255,255,.35); --edge2:rgba(255,255,255,.06);
+  --a:#ff7a8a; --b:#3fe0d0; --c:#8b6cff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#e9ecff;--text:#161a3a;--muted:#4b5185;--glass:rgba(255,255,255,.45);--edge:rgba(255,255,255,.9);--edge2:rgba(255,255,255,.3)}
+}
+:root[data-theme="light"]{--bg:#e9ecff;--text:#161a3a;--muted:#4b5185;--glass:rgba(255,255,255,.45);--edge:rgba(255,255,255,.9);--edge2:rgba(255,255,255,.3)}
+:root[data-theme="dark"]{--bg:#0c1030;--text:#f4f6ff;--muted:#b4bbe0;--glass:rgba(255,255,255,.10);--edge:rgba(255,255,255,.35);--edge2:rgba(255,255,255,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;line-height:1.55;overflow-x:hidden}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:55vmax;height:55vmax;background:var(--a);top:-15vmax;left:-10vmax}
+.aurora i:nth-child(2){width:50vmax;height:50vmax;background:var(--b);bottom:-18vmax;right:-8vmax;animation-delay:-8s}
+.aurora i:nth-child(3){width:40vmax;height:40vmax;background:var(--c);top:30%;left:35%;animation-delay:-15s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.glass{
+  position:relative;background:var(--glass);
+  backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);
+  border-radius:28px;border:1px solid var(--edge2);
+  box-shadow:inset 0 1.5px 0 var(--edge),inset 0 -1px 0 var(--edge2),inset 0 0 22px rgba(255,255,255,.06),0 18px 40px rgba(5,8,30,.25);
+  overflow:hidden;
+}
+.glass::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,-30%),rgba(255,255,255,.35),transparent 60%);opacity:.0;transition:opacity .25s}
+.glass:hover::after{opacity:1}
+main{max-width:980px;margin:0 auto;padding:24px 20px 140px}
+section{padding:56px 0 8px}
+h1{font-size:clamp(2.6rem,9vw,5.6rem);line-height:1;margin:0 0 18px;font-weight:800;letter-spacing:-.04em}
+h2{font-size:1.9rem;margin:0 0 20px;letter-spacing:-.02em}
+h3{margin:0 0 6px;font-size:1.2rem}
+p{margin:0;color:var(--muted);max-width:60ch}
+.hero{min-height:82vh;display:flex;align-items:center}
+.hero .glass{padding:clamp(28px,6vw,60px);width:100%}
+.hero p{font-size:1.15rem;color:var(--text);opacity:.85;margin-bottom:26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;color:var(--text);text-decoration:none;font-weight:500;margin-right:8px;margin-bottom:8px;border:1px solid var(--edge2);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge);transition:transform .2s}
+.btn:hover{transform:scale(1.05)}
+.btn.main{background:linear-gradient(135deg,var(--a),var(--c));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{padding:26px;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:.8rem;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 var(--edge2)}
+.skills{padding:26px;display:flex;flex-wrap:wrap;gap:10px}
+.skills span{padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 var(--edge2)}
+.contact{padding:34px;text-align:center}
+.contact p{margin:0 auto 20px}
+.dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;padding:7px;border-radius:99px;z-index:10;max-width:calc(100% - 24px)}
+.dock a{color:var(--text);text-decoration:none;padding:10px 16px;border-radius:99px;font-size:.92rem;font-weight:500;transition:background .2s}
+.dock a:hover,.dock a.on{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 var(--edge)}
+.dock button{all:unset;cursor:pointer;padding:10px 14px;border-radius:99px}
+.dock button:hover{background:rgba(255,255,255,.22)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.aurora i{animation:none}html{scroll-behavior:auto}.card,.btn{transition:none}}
+@media (max-width:480px){.dock a{padding:9px 11px;font-size:.85rem}}
+</style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+  <section id="home" class="hero">
+    <div class="glass">
+      <h1>Hi, I’m Chamberlain Delez.</h1>
+      <p>I build web and mobile apps with React and React Native, using AI to ship faster. Open to work.</p>
+      <a class="btn main" href="#work">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </section>
 
-  <script src="script.js"></script>
+  <section id="work">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="glass card"><h3>UniClaim Web</h3><p>A lost and found website where people report items with photos and map locations, then chat to arrange a meetup. <a href="https://uniclaim.vercel.app" style="color:var(--b)">Live site</a></p><div class="tags"><span>React</span><span>Vite</span><span>Tailwind</span><span>Leaflet</span></div></article>
+      <article class="glass card"><h3>UniClaim Mobile</h3><p>The Android and iOS companion app with camera photo capture and push notifications. <a href="https://expo.dev/artifacts/eas/o6PJGowQQ6uXBXt7GrYQ1L.apk" style="color:var(--b)">Download APK</a></p><div class="tags"><span>React Native</span><span>Expo</span><span>NativeWind</span></div></article>
+      <article class="glass card"><h3>Admin Dashboard</h3><p>A staff dashboard to manage reports, view stats, and export lists as PDF or Excel files.</p><div class="tags"><span>Firebase</span><span>Cloudinary</span><span>JavaScript</span></div></article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="glass skills"><span>JavaScript</span><span>TypeScript</span><span>React</span><span>React Native</span><span>Expo</span><span>Tailwind CSS</span><span>Firebase</span><span>Cloudinary</span><span>Git</span><span>AI-assisted development</span></div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="glass contact">
+      <p>Have a project or a role in mind? Send me a message.</p>
+      <a class="btn main" href="mailto:chamdelez18@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/Bluerat1">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/chamberlain-delez">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<nav class="glass dock" aria-label="Sections">
+  <a href="#home" class="on">Home</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <button id="theme" aria-label="Toggle light or dark">◐</button>
+</nav>
+
+<script>
+document.querySelectorAll('.glass').forEach(function(el){
+  el.addEventListener('pointermove',function(e){
+    var r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    el.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+var links=document.querySelectorAll('.dock a');
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(function(s){io.observe(s)});
+document.getElementById('theme').addEventListener('click',function(){
+  var r=document.documentElement;
+  var dark=r.dataset.theme?r.dataset.theme==='dark':!matchMedia('(prefers-color-scheme:light)').matches;
+  r.dataset.theme=dark?'light':'dark';
+});
+</script>
 </body>
 </html>
